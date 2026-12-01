@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useSplitterState } from './hooks/useSplitterState';
+import { useTheme } from './hooks/useTheme';
 import { computeBalances, calculateSettlementPlan } from './utils/settlement';
 import { Expense } from './types/splitter';
 import { SessionHeader } from './components/SessionHeader';
@@ -25,6 +26,7 @@ export function App() {
     refreshRates,
   } = useSplitterState();
 
+  const { theme, toggleTheme } = useTheme();
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
 
   // Compute live balances and settlement transfers whenever session updates
@@ -38,7 +40,7 @@ export function App() {
   const settlements = calculateSettlementPlan(balances, session.baseCurrency);
 
   return (
-    <div className="min-h-screen bg-canvas flex flex-col font-sans">
+    <div className="min-h-screen bg-canvas dark:bg-slate-950 flex flex-col font-sans transition-colors duration-200">
       {/* Precision Ledger Header */}
       <SessionHeader
         sessionName={session.name}
@@ -47,6 +49,8 @@ export function App() {
         participants={session.participants}
         isLoadingRates={isLoadingRates}
         rateError={rateError}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         onSetBaseCurrency={setBaseCurrency}
         onRefreshRates={refreshRates}
         onUpdateRate={updateRate}
@@ -56,11 +60,11 @@ export function App() {
         onLoadDemo={loadDemoData}
       />
 
-      {/* Main Two-Column Ledger Workspace */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      {/* Main Two-Column Ledger Workspace with generous Swiss whitespace */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Primary Left Column: Expense Form + Expense Ledger (7 cols) */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-8">
             <ExpenseForm
               participants={session.participants}
               baseCurrency={session.baseCurrency}
@@ -83,7 +87,7 @@ export function App() {
           </div>
 
           {/* Secondary Right Column: Balances + Settlement Plan (5 cols) */}
-          <div className="lg:col-span-5 space-y-6 sticky top-20">
+          <div className="lg:col-span-5 space-y-8 lg:sticky lg:top-24">
             <BalancesPanel
               balances={balances}
               participants={session.participants}
@@ -97,13 +101,17 @@ export function App() {
             />
 
             {/* Swiss Utility Spec Footnote & Integrity Indicator */}
-            <div className="p-4 rounded border border-slate-200 bg-surface text-slate-500 text-xs space-y-2">
-              <div className="flex items-center gap-2 font-semibold text-slate-700">
-                <ShieldCheck className="w-4 h-4 text-positive-600" />
+            <div className="p-5 sm:p-6 rounded-lg border border-slate-200 dark:border-slate-800 bg-surface dark:bg-slate-900 text-slate-500 dark:text-slate-400 text-xs space-y-2.5 transition-colors duration-200">
+              <div className="flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-200">
+                <ShieldCheck className="w-4 h-4 text-positive-600 dark:text-positive-400 shrink-0" />
                 <span>Zero-Drift Subunit Arithmetic Active</span>
               </div>
-              <p className="text-[11px] leading-relaxed">
-                All conversions are computed in integer minor units (cents/kobo) with deterministic remainder distribution. Foreign expenses map into base <span className="font-mono font-medium text-slate-800">{session.baseCurrency}</span> with instant debt graph minimization.
+              <p className="text-xs leading-relaxed">
+                All conversions are computed in integer minor units (cents/kobo) with deterministic remainder distribution. Foreign expenses map into base{' '}
+                <span className="font-mono font-semibold text-slate-800 dark:text-slate-100">
+                  {session.baseCurrency}
+                </span>{' '}
+                with instant debt graph minimization.
               </p>
             </div>
           </div>
@@ -111,8 +119,8 @@ export function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-surface py-4 text-center text-xs text-slate-400">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <footer className="border-t border-slate-200 dark:border-slate-800 bg-surface dark:bg-slate-900 py-5 text-center text-xs text-slate-400 dark:text-slate-500 transition-colors duration-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>Multi-Currency Expense Splitter • Swiss Utility Ledger</span>
           <span className="font-mono text-[11px]">Tabular Numbers & IEEE 754 Safe</span>
         </div>

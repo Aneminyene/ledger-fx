@@ -5,12 +5,24 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Multi-Currency Expense Splitter | Swiss Utility Fintech Ledger</title>
+    <!-- Prevent dark-mode flash on load -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ledger_fx_theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-canvas text-slate-900 antialiased font-sans selection:bg-brand-100 selection:text-brand-700">
+  <body class="bg-canvas dark:bg-slate-950 text-slate-900 dark:text-slate-50 antialiased font-sans selection:bg-brand-100 selection:text-brand-700 dark:selection:bg-brand-700/40 dark:selection:text-brand-100 transition-colors duration-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

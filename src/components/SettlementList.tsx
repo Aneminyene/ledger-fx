@@ -51,33 +51,34 @@ export const SettlementList: React.FC<SettlementListProps> = ({
   };
 
   return (
-    <div className="bg-surface rounded border border-slate-200 p-5">
-      <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+    <section className="bg-surface dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-6 sm:p-7 transition-colors duration-200">
+      <div className="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
         <div>
-          <div className="flex items-center gap-1.5">
-            <CreditCard className="w-4 h-4 text-slate-700" />
-            <h2 className="text-sm font-bold text-slate-900 tracking-tight">
+          <div className="flex items-center gap-2">
+            <CreditCard className="w-4 h-4 text-slate-700 dark:text-slate-300" />
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-50 tracking-tight">
               Settlement Plan
             </h2>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Minimal transfer graph to settle all balances in {baseCurrency}
           </p>
         </div>
 
         {transfers.length > 0 && (
           <button
+            type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors shadow-sm"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shadow-sm"
           >
             {copied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-positive-600" />
-                <span className="text-positive-600">Copied!</span>
+                <Check className="w-3.5 h-3.5 text-positive-600 dark:text-positive-400" />
+                <span className="text-positive-600 dark:text-positive-400">Copied!</span>
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5 text-slate-500" />
+                <Copy className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                 <span>Copy Summary</span>
               </>
             )}
@@ -86,17 +87,17 @@ export const SettlementList: React.FC<SettlementListProps> = ({
       </div>
 
       {transfers.length === 0 ? (
-        <div className="p-6 text-center rounded border border-dashed border-slate-200 bg-slate-50/50">
-          <CheckCircle className="w-8 h-8 text-positive-600 mx-auto mb-2 opacity-80" />
-          <h3 className="text-xs font-bold text-slate-800">
+        <div className="p-8 text-center rounded-lg border border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+          <CheckCircle className="w-9 h-9 text-positive-600 dark:text-positive-400 mx-auto mb-2.5 opacity-80" />
+          <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">
             Everyone is Settled Up
           </h3>
-          <p className="text-[11px] text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             No payments are needed. All expense shares are currently balanced.
           </p>
         </div>
       ) : (
-        <div className="space-y-2">
+        <div className="space-y-3">
           {transfers.map((t, idx) => {
             const fromName = getParticipantName(t.fromParticipantId);
             const toName = getParticipantName(t.toParticipantId);
@@ -104,28 +105,28 @@ export const SettlementList: React.FC<SettlementListProps> = ({
             return (
               <div
                 key={`${t.fromParticipantId}-${t.toParticipantId}-${idx}`}
-                className="p-3 bg-white rounded border border-slate-200 flex items-center justify-between gap-3 hover:border-slate-300 transition-colors"
+                className="p-4 bg-white dark:bg-slate-800/40 rounded-lg border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
               >
                 {/* Transfer route */}
                 <div className="flex items-center gap-2">
-                  <span className="font-semibold text-xs text-slate-900">
+                  <span className="font-semibold text-sm text-slate-900 dark:text-slate-100">
                     {fromName}
                   </span>
-                  <div className="flex items-center gap-1 text-slate-400">
+                  <div className="flex items-center gap-1 text-slate-400 dark:text-slate-500">
                     <span className="text-[10px] uppercase font-mono tracking-wider">pays</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-brand-600 stroke-[2.5]" />
+                    <ArrowRight className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400 stroke-[2.5]" />
                   </div>
-                  <span className="font-semibold text-xs text-slate-900">
+                  <span className="font-semibold text-sm text-slate-900 dark:text-slate-100">
                     {toName}
                   </span>
                 </div>
 
                 {/* Transfer amount */}
-                <div className="flex items-center gap-1.5 whitespace-nowrap">
-                  <span className="font-mono font-bold text-xs text-slate-900 amount">
+                <div className="flex items-center gap-1.5 whitespace-nowrap ml-auto">
+                  <span className="font-mono font-bold text-sm text-slate-900 dark:text-slate-100 amount">
                     {formatCurrency(t.amountInBaseCurrency, baseCurrency)}
                   </span>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-100">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border border-brand-100 dark:border-brand-900">
                     {baseCurrency}
                   </span>
                 </div>
@@ -134,6 +135,6 @@ export const SettlementList: React.FC<SettlementListProps> = ({
           })}
         </div>
       )}
-    </div>
+    </section>
   );
 };

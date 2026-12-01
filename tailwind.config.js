@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -33,6 +34,8 @@ export default {
           DEFAULT: '#059669',
           50: '#ECFDF5',
           100: '#D1FAE5',
+          400: '#34D399',
+          500: '#10B981',
           600: '#059669',
           700: '#047857',
         },
@@ -40,12 +43,15 @@ export default {
           DEFAULT: '#E11D48',
           50: '#FFF1F2',
           100: '#FFE4E6',
+          400: '#FB7185',
+          500: '#F43F5E',
           600: '#E11D48',
           700: '#BE123C',
         },
         warning: {
           DEFAULT: '#D97706',
           50: '#FFFBEB',
+          400: '#FBBF24',
           600: '#D97706',
         }
       },
